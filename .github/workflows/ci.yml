@@ -1,0 +1,41 @@
+
+name: User Management CI
+
+on:
+  push:
+    branches: [development, master]
+  pull_request:
+    branches: [development, master]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Build Spring Boot backend
+        run: mvn -B -f usermanagement/pom.xml clean package -DskipTests
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: usermanagement-frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: usermanagement-frontend
+        run: npm ci
+
+      - name: Build Vue frontend
+        working-directory: usermanagement-frontend
+        run: npm run build
