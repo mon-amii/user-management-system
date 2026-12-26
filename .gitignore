@@ -1,0 +1,15 @@
+# Java / Maven
+target/
+*.class
+
+# Node.js / Vue
+node_modules/
+dist/
+
+# IDE
+.metadata/
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db

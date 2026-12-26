@@ -1,0 +1,4 @@
+
+### Delete Sarah
+DELETE http://localhost:8080/api/users/5
+
