@@ -9,6 +9,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/users")
+// Handles REST API requests for user management.
 public class UserController {
 
     private final UserService userService;
